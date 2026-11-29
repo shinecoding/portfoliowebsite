@@ -19,7 +19,16 @@ for n in 1 2 3 4 5 6 7 8 9; do
   CLIPS+=("clips/clip$n.mp4")
 done
 [ ${#CLIPS[@]} -gt 0 ] || { echo "no clips/clip1.mp4"; exit 1; }
-XF="${XF:-0.25}"            # cross-fade length at every join (s)
+XF="${XF:-0.35}"            # cross-fade length at every join (s)
+# Cut the start of a clip so it lines up with the end of the one before.
+# Space-separated "clip:seconds" pairs, e.g. TRIM="3:1.8". (clip3.mp4 is
+# already trimmed by 1.8 s so it starts on clip2's last frame.)
+TRIM="${TRIM:-}"
+# Per-join cross-fade override: "clip:seconds" sets the fade INTO that clip.
+# clip2→clip3 framings differ slightly, so a long fade shows a double face.
+XFJ="${XFJ:-3:0.1}"
+xf_of() { local n=$1 p; for p in $XFJ; do [ "${p%%:*}" = "$n" ] && { echo "${p#*:}"; return; }; done; echo "$XF"; }
+trim_of() { local n=$1 p; for p in $TRIM; do [ "${p%%:*}" = "$n" ] && { echo "${p#*:}"; return; }; done; echo 0; }
 BLACK=0.045                 # dark greys → pure black
 DELOGO="${DELOGO:-}"
 MEDIA=../public/media
@@ -45,13 +54,17 @@ echo "▶ ${#CLIPS[@]} clips: ${CLIPS[*]}"
 inputs=() ; filter="" ; offset=0
 for i in "${!CLIPS[@]}"; do
   inputs+=(-i "${CLIPS[$i]}")
-  filter+="[$i:v]fps=24,scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,settb=AVTB[c$i];"
+  tr=$(trim_of $((i+1)))
+  pre=""; [ "$tr" != "0" ] && pre="trim=start=$tr,setpts=PTS-STARTPTS,"
+  filter+="[$i:v]${pre}fps=24,scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,settb=AVTB[c$i];"
 done
 prev="c0"
 for ((i=1; i<${#CLIPS[@]}; i++)); do
   d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "${CLIPS[$((i-1))]}")
-  offset=$(echo "$offset + $d - $XF" | bc -l)
-  filter+="[$prev][c$i]xfade=transition=fade:duration=$XF:offset=$offset[x$i];"
+  d=$(echo "$d - $(trim_of $i)" | bc -l)
+  xf=$(xf_of $((i+1)))
+  offset=$(echo "$offset + $d - $xf" | bc -l)
+  filter+="[$prev][c$i]xfade=transition=fade:duration=$xf:offset=$offset[x$i];"
   prev="x$i"
 done
 post="colorlevels=rimin=$BLACK:gimin=$BLACK:bimin=$BLACK"
