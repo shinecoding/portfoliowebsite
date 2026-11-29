@@ -135,10 +135,10 @@ DELOGO="x=1790:y=1010:w=110:h=50" ./film/build_film.sh   # 워터마크 없으�
 | 책상 멈추고 타이핑 | work 홀드, `windows.work` |
 | 걷기 시작 / 멈춤 | `windows.skills`, skills 홀드 |
 | 두 손 내려옴 | `resumeDrop`, resume 홀드 |
-| 손 흔들기 | `contactDraw`, contact 홀드, `contactFrame` 위치 |
+| 손 흔들기 | contact 홀드 |
 
 `http://localhost:3000/?debug` 로 열면 왼쪽 아래에 현재 영상 시간(t)이 보여서 맞추기 쉬워요.
-위치(`shiftX`, `mobileFocus`, `contactFrame`)도 같은 방식으로 조정합니다.
+위치(`shiftX`, `mobileFocus`)도 같은 방식으로 조정합니다.
 
 ## 5. 실행 / 배포
 

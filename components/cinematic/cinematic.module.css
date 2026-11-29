@@ -70,14 +70,6 @@
 .stillFloor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
   background: linear-gradient(to bottom, transparent, #000 85%); }
 
-/* contact frame */
-.frameSvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.frameSvg rect {
-  fill: none; stroke: var(--accent); stroke-width: 1.5;
-  opacity: 0;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent));
-}
-.frameMob { display: none; }
 
 .shade { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 40%); }
@@ -233,9 +225,6 @@
     width: auto; height: 100lvh; top: 0; left: 50%;
     transform: translateX(calc(var(--f) * -100%));
   }
-  .frameDesk { display: none; }
-  .frameMob { display: inline; }
-  .frameMob.hidden { display: none; }
   .nav { display: none; }
   .top { padding: 16px; }
   .shade { background: linear-gradient(to top, rgba(0,0,0,.92) 0, rgba(0,0,0,.75) 38%, transparent 62%); }

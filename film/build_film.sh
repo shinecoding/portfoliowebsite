@@ -67,8 +67,11 @@ ffmpeg -loglevel error -stats -y "${inputs[@]}" -filter_complex "$filter" -map "
 #    (upscaling 720p adds file size, not detail).
 mkdir -p "$MEDIA"
 SRC_H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "${CLIPS[0]}")
-if [ "$SRC_H" -ge 1000 ]; then WEB_W=1920; else WEB_W=1280; fi
-CRF_DESK="${CRF_DESK:-20}"
+# 1080p clips → 1600 wide by default (1920 all-intra gets ~30 MB); override with WEB_W=1920
+if [ -z "${WEB_W:-}" ]; then
+  if [ "$SRC_H" -ge 1000 ]; then WEB_W=1600; else WEB_W=1280; fi
+fi
+CRF_DESK="${CRF_DESK:-22}"
 CRF_MOB="${CRF_MOB:-23}"
 SHARP="unsharp=5:5:0.45:5:5:0"   # light luma sharpening, offsets encoder softness
 echo "▶ film.mp4 (desktop, ${WEB_W}px, crf $CRF_DESK)"

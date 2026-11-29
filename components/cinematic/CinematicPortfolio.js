@@ -30,7 +30,6 @@ const STILL = [
   { t: 21, x: 0, s: 1 }, { t: 30, x: 0, s: 1 }, { t: 36, x: -0.17, s: 1 },
   { t: 46, x: -0.17, s: 1 },
 ];
-const STILL_FRAME = { x: 0.17, y: 0.05, w: 0.32, h: 0.93 };
 
 function buildTimeline(vh, mobile) {
   let y = 0;
@@ -197,7 +196,6 @@ export default function CinematicPortfolio() {
     const chips = q('[data-chip]');
     const certs = q('[data-cert]');
     const paper = root.querySelector('[data-paper]');
-    const frames = q('[data-frame]');
     const film = root.querySelector('[data-film]');
     const still = root.querySelector('[data-still]');
     const shade = root.querySelector('[data-shade]');
@@ -301,17 +299,6 @@ export default function CinematicPortfolio() {
       // résumé: paper drops as the hands come down
       paper.style.setProperty('--p', ease(range(t, ...CONFIG.resumeDrop)).toFixed(4));
 
-      // contact: frame is drawn while waving
-      const fp = ease(range(t, ...CONFIG.contactDraw));
-      frames.forEach((el) => {
-        // non-scaling stroke dashes are measured in screen px → use the on-screen perimeter
-        const r = el.getBoundingClientRect();
-        const len = 2 * (r.width + r.height) + 4;
-        el.style.strokeDasharray = `${len.toFixed(1)} ${len.toFixed(1)}`;
-        el.style.strokeDashoffset = (len * (1 - fp)).toFixed(1);
-        el.style.opacity = fp > 0.01 ? '1' : '0';
-      });
-
       // chrome
       bar.style.transform = `scaleX(${clamp01(smoothY / tl.total).toFixed(4)})`;
       hint.style.opacity = (1 - clamp01(smoothY / (vh * 0.4))).toFixed(3);
@@ -343,9 +330,6 @@ export default function CinematicPortfolio() {
     window.scrollTo({ top: seg.y0 + (seg.y1 - seg.y0) * at, behavior: 'smooth' });
   };
 
-  const fr = CONFIG.contactFrame;
-  const frm = CONFIG.contactFrameMobile;
-
   return (
     <div ref={rootRef} className={s.root} style={{ '--accent': CONFIG.accent }}>
       {/* loader */}
@@ -375,18 +359,6 @@ export default function CinematicPortfolio() {
               <div className={s.stillFloor} />
             </div>
           )}
-          <svg className={s.frameSvg} viewBox="0 0 1000 1000" preserveAspectRatio="none">
-            {[mode === 'still' ? STILL_FRAME : fr, mode === 'still' ? STILL_FRAME : frm].map((r, i) => (
-              <rect
-                key={i}
-                data-frame
-                className={i === 0 ? s.frameDesk : `${s.frameMob} ${mode === 'still' ? s.hidden : ''}`}
-                x={r.x * 1000} y={r.y * 1000} width={r.w * 1000} height={r.h * 1000}
-                rx="14"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-          </svg>
         </div>
       </div>
 
