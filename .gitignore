@@ -25,8 +25,19 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local env files
+# local env files and credentials
+.env
+.env.*
+!.env.example
 .env*.local
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# local machine runner
+/run.sh
 
 # vercel
 .vercel
