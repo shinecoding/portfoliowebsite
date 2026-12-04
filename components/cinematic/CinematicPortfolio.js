@@ -86,6 +86,7 @@ export default function CinematicPortfolio() {
   const rootRef = useRef(null);
   const videoRef = useRef(null);
   const spacerRef = useRef(null);
+  const shardRef = useRef(null);
   const tlRef = useRef(null);
   const [mode, setMode] = useState('loading'); // loading | film | still
   const [progress, setProgress] = useState(0);
@@ -168,6 +169,101 @@ export default function CinematicPortfolio() {
       if (blobUrl) URL.revokeObjectURL(blobUrl);
       document.body.style.background = prevBg;
       document.documentElement.style.scrollBehavior = '';
+    };
+  }, []);
+
+  // ── light shards along the pointer path ──
+  useEffect(() => {
+    const canvas = shardRef.current;
+    if (!canvas) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const ctx = canvas.getContext('2d');
+    let w = 0;
+    let h = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const shards = [];
+    let last = null;
+    let since = 0;
+    const spawn = (x, y, dx, dy) => {
+      const dist = Math.hypot(dx, dy) || 1;
+      const side = (Math.random() - 0.5) * 18;
+      shards.push({
+        x: x + (-dy / dist) * side,
+        y: y + (dx / dist) * side,
+        vx: (dx / dist) * (0.08 + Math.random() * 0.2) + (Math.random() - 0.5) * 0.16,
+        vy: (dy / dist) * (0.08 + Math.random() * 0.2) - 0.12 + (Math.random() - 0.5) * 0.16,
+        rot: (Math.random() - 0.5) * 0.35,
+        life: 1,
+        decay: 0.007 + Math.random() * 0.008,
+        size: 15 + Math.random() * 8,
+        digit: Math.random() < 0.5 ? '0' : '1',
+      });
+    };
+    const onMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      const now = performance.now();
+      if (!last) { last = { x: e.clientX, y: e.clientY, t: now, gap: 480 }; return; }
+      const dx = e.clientX - last.x;
+      const dy = e.clientY - last.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 1) return;
+      const speed = dist / Math.max(now - last.t, 8);
+      const pace = Math.min(1, Math.max(0, (speed - 0.55) / 3));
+      const gap = 480 - pace * 280;
+      since *= gap / last.gap;
+      since += dist;
+      while (since >= gap) {
+        since -= gap;
+        const t = 1 - since / dist;
+        if (t >= 0) spawn(last.x + dx * t, last.y + dy * t, dx, dy);
+      }
+      last = { x: e.clientX, y: e.clientY, t: now, gap };
+      if (shards.length > 24) shards.splice(0, shards.length - 24);
+    };
+    window.addEventListener('pointermove', onMove);
+
+    let raf;
+    let alive = true;
+    const tick = () => {
+      if (!alive) return;
+      ctx.clearRect(0, 0, w, h);
+      for (let i = shards.length - 1; i >= 0; i--) {
+        const p = shards[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy -= 0.004;
+        p.vx *= 0.992;
+        p.life -= p.decay;
+        if (p.life <= 0) { shards.splice(i, 1); continue; }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.min(1, p.life);
+        ctx.font = `500 ${p.size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(242,164,143,0.95)';
+        ctx.fillText(p.digit, 0, 0);
+        ctx.restore();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      alive = false;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMove);
     };
   }, []);
 
@@ -363,6 +459,7 @@ export default function CinematicPortfolio() {
       </div>
 
       <div className={s.shade} data-shade />
+      <canvas ref={shardRef} className={s.shards} aria-hidden="true" />
 
       {/* top bar */}
       <header className={s.top}>

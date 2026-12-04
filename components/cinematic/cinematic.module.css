@@ -71,6 +71,7 @@
   background: linear-gradient(to bottom, transparent, #000 85%); }
 
 
+.shards { position: fixed; inset: 0; z-index: 12; width: 100%; height: 100%; pointer-events: none; }
 .shade { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 40%); }
 
