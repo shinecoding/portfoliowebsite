@@ -93,7 +93,7 @@ const CONFIG = {
     mobile: '/media/film_mobile.mp4',
     poster: '/media/poster.jpg',
     stillImage: '/me.webp',
-    duration: 30.96,
+    duration: 40.79,
   },
 
   // Scroll → film time. t:[from,to]; from === to is a HOLD (film pauses).
@@ -103,39 +103,39 @@ const CONFIG = {
   // After building YOUR film, run `./film/build_film.sh frames`, look at the
   // frames and replace these seconds. Open the site with ?debug to see t live.
   segments: [
-    { t: [0, 4.5], h: 1.6 },            // turns around to face the camera
-    { t: [4.5, 4.5], h: 1.0, id: 'intro' },
-    { t: [4.5, 8.8], h: 1.6, mh: 6 },   // walks in → medium close-up
-    { t: [8.8, 8.8], h: 1.2, id: 'about' },
-    { t: [8.8, 17.45], h: 2.6 },        // pulls back, sits, desk slides in
-    { t: [17.45, 17.45], h: 2.0, id: 'work' },
-    { t: [17.45, 25.25], h: 1.8 },        // stands up, walks to the left of the desk
-    { t: [25.25, 25.25], h: 1.4, id: 'skills' },
-    { t: [25.25, 26.65], h: 0.6 },
-    { t: [26.65, 26.65], h: 1.2, id: 'resume' },
-    { t: [26.65, 28.65], h: 0.6 },        // raises a hand
-    { t: [28.65, 28.65], h: 1.0, id: 'contact' }, // waves
+    { t: [0, 7.0], h: 2.5 },            // turns around to face the camera
+    { t: [7.0, 7.0], h: 1.0, id: 'intro' },
+    { t: [7.0, 15.4], h: 3.1, mh: 12 }, // walks in → close-up
+    { t: [15.4, 15.4], h: 1.2, id: 'about' },
+    { t: [15.4, 27.3], h: 3.6 },        // pulls back, sits, desk slides in
+    { t: [27.3, 27.3], h: 2.0, id: 'work' },
+    { t: [27.3, 35.1], h: 1.8 },        // stands up, walks to the left of the desk
+    { t: [35.1, 35.1], h: 1.4, id: 'skills' },
+    { t: [35.1, 36.5], h: 0.6 },
+    { t: [36.5, 36.5], h: 1.2, id: 'resume' },
+    { t: [36.5, 38.5], h: 0.6 },        // raises a hand
+    { t: [38.5, 38.5], h: 1.0, id: 'contact' }, // waves
   ],
 
   // When each section is visible (film seconds). fade = fade length in seconds.
   windows: {
-    intro: [2.6, 6.0],
-    about: [7.8, 9.6],
-    work: [16.05, 21.05],
-    skills: [22.05, 26.05],
-    resume: [26.15, 27.85],
-    contact: [28.05, 99],
+    intro: [5.1, 8.5],
+    about: [14.4, 16.2],
+    work: [25.9, 30.9],
+    skills: [31.9, 35.9],
+    resume: [36.0, 37.7],
+    contact: [37.9, 99],
   },
   fade: 0.5,
-  resumeDrop: [26.2, 26.65],
+  resumeDrop: [36.05, 36.5],
 
   // Desktop: shift the whole film sideways (vw) over film time.
   shiftX: [
-    { t: 0, x: 22 }, { t: 6, x: 22 }, { t: 9.6, x: 20 },
-    { t: 10.95, x: 0 }, { t: 15.95, x: -14 }, { t: 40, x: -14 },
+    { t: 0, x: 22 }, { t: 8.5, x: 22 }, { t: 16.2, x: 20 },
+    { t: 17.55, x: 0 }, { t: 25.8, x: -14 }, { t: 40.8, x: -14 },
   ],
   // Mobile: which horizontal point of the film (0–1) stays centred on screen.
-  mobileFocus: [{ t: 0, f: 0.5 }, { t: 20.95, f: 0.5 }, { t: 24.45, f: 0.41 }, { t: 40, f: 0.41 }],
+  mobileFocus: [{ t: 0, f: 0.5 }, { t: 30.8, f: 0.5 }, { t: 34.3, f: 0.41 }, { t: 40.8, f: 0.41 }],
 };
 
 export default CONFIG;

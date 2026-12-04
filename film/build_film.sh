@@ -84,7 +84,7 @@ SRC_H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv
 if [ -z "${WEB_W:-}" ]; then
   if [ "$SRC_H" -ge 1000 ]; then WEB_W=1600; else WEB_W=1280; fi
 fi
-CRF_DESK="${CRF_DESK:-22}"
+CRF_DESK="${CRF_DESK:-23}"
 CRF_MOB="${CRF_MOB:-23}"
 SHARP="unsharp=5:5:0.45:5:5:0"   # light luma sharpening, offsets encoder softness
 echo "▶ film.mp4 (desktop, ${WEB_W}px, crf $CRF_DESK)"
