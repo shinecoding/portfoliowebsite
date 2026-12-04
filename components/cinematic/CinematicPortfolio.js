@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import CONFIG from './config';
 import CERT_ICONS from './certIcons';
+import consoleEgg from './consoleEgg';
 import s from './cinematic.module.css';
 
 // ── helpers ─────────────────────────────────────────────────
@@ -171,6 +172,8 @@ export default function CinematicPortfolio() {
       document.documentElement.style.scrollBehavior = '';
     };
   }, []);
+
+  useEffect(() => { consoleEgg(); }, []);
 
   // ── light shards along the pointer path ──
   useEffect(() => {
