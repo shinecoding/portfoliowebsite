@@ -80,9 +80,9 @@ ffmpeg -loglevel error -stats -y "${inputs[@]}" -filter_complex "$filter" -map "
 #    (upscaling 720p adds file size, not detail).
 mkdir -p "$MEDIA"
 SRC_H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "${CLIPS[0]}")
-# 1080p clips → 1600 wide by default (1920 all-intra gets ~30 MB); override with WEB_W=1920
+# Keep 1080p clips at 1920. Downscaling to 1600 looks soft on a retina laptop.
 if [ -z "${WEB_W:-}" ]; then
-  if [ "$SRC_H" -ge 1000 ]; then WEB_W=1600; else WEB_W=1280; fi
+  if [ "$SRC_H" -ge 1000 ]; then WEB_W=1920; else WEB_W=1280; fi
 fi
 CRF_DESK="${CRF_DESK:-23}"
 CRF_MOB="${CRF_MOB:-23}"
