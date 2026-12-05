@@ -129,13 +129,21 @@ const CONFIG = {
   fade: 0.5,
   resumeDrop: [40.25, 40.7],
 
-  // Desktop: shift the whole film sideways (vw) over film time.
+  // Desktop: shift the film (vw) so she stays clear of the text.
+  // She stays near the middle of the frame until she walks to the left of
+  // the desk around 36s, so the later shift eases back instead of pushing
+  // her off the left edge.
   shiftX: [
     { t: 0, x: 22 }, { t: 9.0, x: 22 }, { t: 16.6, x: 20 },
-    { t: 19.5, x: 0 }, { t: 27.2, x: -14 }, { t: 48.04, x: -14 },
+    { t: 19.5, x: 0 }, { t: 27.2, x: -10 }, { t: 33.5, x: -10 },
+    { t: 37.6, x: 0 }, { t: 41.5, x: -6 }, { t: 48.04, x: -6 },
   ],
-  // Mobile: which horizontal point of the film (0–1) stays centred on screen.
-  mobileFocus: [{ t: 0, f: 0.5 }, { t: 34.0, f: 0.5 }, { t: 37.5, f: 0.41 }, { t: 48.04, f: 0.41 }],
+  // Mobile: which point of the frame (0–1) stays in the centre of the phone.
+  // Follows her. She only steps left of centre while standing up.
+  mobileFocus: [
+    { t: 0, f: 0.5 }, { t: 33.0, f: 0.5 }, { t: 36.0, f: 0.45 },
+    { t: 39.5, f: 0.49 }, { t: 48.04, f: 0.49 },
+  ],
 };
 
 export default CONFIG;
