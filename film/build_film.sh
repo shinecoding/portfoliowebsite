@@ -85,15 +85,16 @@ if [ -z "${WEB_W:-}" ]; then
   if [ "$SRC_H" -ge 1000 ]; then WEB_W=1920; else WEB_W=1280; fi
 fi
 CRF_DESK="${CRF_DESK:-23}"
-CRF_MOB="${CRF_MOB:-23}"
+# Phones crop this to full screen height on a retina display, so a 720p
+# downscale is stretched about 3x and looks soft. Keep the source size.
+CRF_MOB="${CRF_MOB:-18}"
 SHARP="unsharp=5:5:0.45:5:5:0"   # light luma sharpening, offsets encoder softness
 echo "▶ film.mp4 (desktop, ${WEB_W}px, crf $CRF_DESK)"
 ffmpeg -loglevel error -stats -y -i film_master.mp4 -vf "scale=${WEB_W}:-2:flags=lanczos,$SHARP" \
   -c:v libx264 -preset slow -crf "$CRF_DESK" -g 1 \
   -pix_fmt yuv420p -an -movflags +faststart "$MEDIA/film.mp4"
-# mobile shows a full-height centre crop of the film, so it needs the full height too
-echo "▶ film_mobile.mp4 (1280px, crf $CRF_MOB)"
-ffmpeg -loglevel error -stats -y -i film_master.mp4 -vf "scale=1280:-2:flags=lanczos,$SHARP" \
+echo "▶ film_mobile.mp4 (${WEB_W}px, crf $CRF_MOB)"
+ffmpeg -loglevel error -stats -y -i film_master.mp4 -vf "scale=${WEB_W}:-2:flags=lanczos" \
   -c:v libx264 -preset slow -crf "$CRF_MOB" -g 1 \
   -pix_fmt yuv420p -an -movflags +faststart "$MEDIA/film_mobile.mp4"
 ffmpeg -loglevel error -y -i film_master.mp4 -frames:v 1 -q:v 3 "$MEDIA/poster.jpg"
